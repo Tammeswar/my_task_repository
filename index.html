@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Tracker Login</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #f4f6f8;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      display: inline-block;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Task Tracker</h2>
+    <p>Login using AWS Cognito</p>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+function login() {
+  const domain = "us-east-1cipyem88f";
+  const clientId = "4sptgq8326cajbne8sjqj6d8hd";
+  const redirectUri = "http://localhost:3000";
+
+  const url =
+    `https://${domain}.auth.us-east-1.amazoncognito.com/oauth2/authorize?` +
+    `client_id=${clientId}` +
+    `&response_type=code` +
+    `&scope=email+openid` +
+    `&redirect_uri=${encodeURIComponent(redirectUri)}`;
+
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>
